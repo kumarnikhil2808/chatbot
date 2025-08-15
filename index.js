@@ -14,17 +14,22 @@ client.on('ready', () => {
 
 client.on('message', async message => {
     const userText = message.body;
+    console.log('📩 Received message:', userText);
 
     try {
         const response = await axios.post('http://localhost:5000/chat', {
             message: userText
         });
+
         const reply = response.data.reply;
+        console.log('📤 Sending reply:', reply);
+
         await message.reply(reply);
     } catch (err) {
-        console.error('Error sending message to Python backend:', err.message);
-        await message.reply("⚠️ Error: Bot backend not available.");
+        console.error('❌ Error talking to Python server:', err.message);
+        await message.reply("⚠️ Error: Python bot is not responding.");
     }
 });
 
 client.initialize();
+
